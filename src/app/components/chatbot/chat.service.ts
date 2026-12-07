@@ -25,9 +25,11 @@ export class ChatService {
     if (this.aiAvailable !== false) {
       const ai = await this.askAi(question, history);
       if (ai) {
+        if (this.aiAvailable === null) console.info('[chatbot] AI mode is on');
         this.aiAvailable = true;
         return { text: ai, suggestions: [] };
       }
+      if (this.aiAvailable === null) console.info('[chatbot] AI mode unavailable — using the local CV brain');
       this.aiAvailable = false; // don't keep trying on every message
     }
     // small delay so the reply feels natural
@@ -48,7 +50,10 @@ export class ChatService {
         }),
         signal: controller.signal,
       });
-      if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) return null;
+      if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) {
+        console.info('[chatbot] AI endpoint answered', res.status);
+        return null;
+      }
       const data = (await res.json()) as { reply?: string };
       return typeof data.reply === 'string' && data.reply.trim() ? data.reply.trim() : null;
     } catch {

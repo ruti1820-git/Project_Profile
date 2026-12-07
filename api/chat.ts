@@ -51,8 +51,16 @@ interface Turn {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+const getKey = () =>
+  (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env['ANTHROPIC_API_KEY'];
+
+/** Health check — open /api/chat in the browser to see whether AI mode is configured. */
+export async function GET(): Promise<Response> {
+  return json({ ok: true, aiConfigured: !!getKey(), model: MODEL });
+}
+
 export async function POST(request: Request): Promise<Response> {
-  const apiKey = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env['ANTHROPIC_API_KEY'];
+  const apiKey = getKey();
   if (!apiKey) return json({ error: 'AI mode is not configured' }, 503);
 
   let messages: Turn[];
