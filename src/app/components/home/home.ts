@@ -1,28 +1,22 @@
-import { Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon'; // למקרה שנרצה אייקונים
-import { RouterModule } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PROFILE } from '../../data/profile';
+import { ChatState } from '../chatbot/chat-state';
+
 @Component({
   selector: 'app-home',
-  imports: [MatButtonModule, MatIconModule,RouterModule],
+  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
-  name = 'Rut Kav';
-  title = 'Software Engineer | Full Stack Developer';
-  description = `Results-driven Full Stack Developer with strong analytical thinking and a proven ability to rapidly acquire new technologies. Experienced in building end-to-end web systems while leveraging AI tools to streamline workflows and enhance performance. A collaborative team player who thrives in dynamic, high-pressure environments, delivering clean, maintainable code that meets the highest professional standards.`;
-  
-  codeSnippet = `const developer = {
-  name: "Rut Kav",
-  role: "Full Stack Developer",
-  expertise: [
-    "React", 
-    "Angular", 
-    ".NET", 
-    "Node.js", 
-    "Spring Boot"
-  ],
-  passion: "Crafting elegant solutions to complex problems ✨"
-};`;
+  private readonly chat = inject(ChatState);
+
+  readonly p = PROFILE;
+  readonly stack = ['Angular', 'React', '.NET Core', 'Node.js', 'SQL Server'];
+  readonly techCount = new Set(PROFILE.skills.flatMap((s) => s.list)).size;
+
+  openChat() {
+    this.chat.open.set(true);
+  }
 }

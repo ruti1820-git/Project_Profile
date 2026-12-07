@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './components/navbar/navbar'; // 1. ייבוא הקומפוננטה
+import { NavbarComponent } from './components/navbar/navbar';
+import { Chatbot } from './components/chatbot/chatbot';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,NavbarComponent],
+  imports: [RouterOutlet, NavbarComponent, Chatbot],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('my-portfolio1');
+  protected readonly year = new Date().getFullYear();
 }

@@ -1,37 +1,71 @@
-<section class="contact-container">
-  <h1>Get In Touch</h1>
-  <p>Interested in working together? I'd love to hear from you.</p>
+<section class="page">
+  <h1 class="page-title">Get In <span class="gradient-text">Touch</span></h1>
+  <p class="page-subtitle">Interested in working together? I'd love to hear from you.</p>
 
   <div class="contact-grid">
     <div class="info">
       <h3>Let's Connect</h3>
-      <p>I'm open to new opportunities and excited to collaborate on innovative projects. Whether you have a question or just want to say hello — don't hesitate to reach out.</p>
-      
-      <div class="contact-item">📧 R0527631820@gmail.com</div>
-      <div class="contact-item">📱 052-7631820</div>
-      
+      <p>
+        I'm open to new opportunities and excited to collaborate on innovative projects. Whether you have a question or
+        just want to say hello — don't hesitate to reach out.
+      </p>
+
+      <a class="contact-item" [href]="'mailto:' + p.contact.email">
+        <span class="icon">📧</span>
+        <span><small>Email</small>{{ p.contact.email }}</span>
+      </a>
+      <a class="contact-item" [href]="'tel:' + p.contact.phoneIntl">
+        <span class="icon">📱</span>
+        <span><small>Phone</small>{{ p.contact.phone }}</span>
+      </a>
+
       <div class="socials">
-        <button mat-button (click)="openLink('https://github.com/ruti1820-git')">
+        <a class="btn btn-ghost" [href]="p.contact.github" target="_blank" rel="noopener">
           <fa-icon [icon]="faGithub"></fa-icon> GitHub
-        </button>
-        <button mat-button (click)="openLink('https://www.linkedin.com/in/ruti-kav-151610411')">
+        </a>
+        <a class="btn btn-ghost" [href]="p.contact.linkedin" target="_blank" rel="noopener">
           <fa-icon [icon]="faLinkedin"></fa-icon> LinkedIn
-        </button>
+        </a>
       </div>
     </div>
 
-    <form #contactForm="ngForm" (ngSubmit)="sendEmail()" class="contact-form">
-      <input type="text" placeholder="Full Name" name="name" [(ngModel)]="formData.name" required>
-      <input type="email" placeholder="Email Address" name="email" [(ngModel)]="formData.email" required email #email="ngModel">
-      
-      @if (email.invalid && email.touched) {
-        <div class="error-msg" style="color: red; font-size: 0.8rem;">Please enter a valid email</div>
+    <form #contactForm="ngForm" (ngSubmit)="sendEmail(contactForm)" class="card contact-form" novalidate>
+      <label>
+        <span>Full Name</span>
+        <input type="text" name="name" [(ngModel)]="formData.name" required autocomplete="name" />
+      </label>
+
+      <label>
+        <span>Email Address</span>
+        <input type="email" name="email" [(ngModel)]="formData.email" required email #email="ngModel" autocomplete="email" />
+        @if (email.invalid && email.touched) {
+          <small class="error-msg">Please enter a valid email</small>
+        }
+      </label>
+
+      <label>
+        <span>Subject</span>
+        <input type="text" name="subject" [(ngModel)]="formData.subject" required />
+      </label>
+
+      <label>
+        <span>Message</span>
+        <textarea name="message" rows="5" [(ngModel)]="formData.message" required></textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid || status() === 'sending'">
+        {{ status() === 'sending' ? 'Sending…' : 'Send Message' }}
+      </button>
+
+      @if (status() === 'sent') {
+        <p class="form-status success" role="status">✅ Thank you! Your message was sent — I'll get back to you soon.</p>
       }
-
-      <input type="text" placeholder="Subject" name="subject" [(ngModel)]="formData.subject" required>
-      <textarea placeholder="Message" name="message" [(ngModel)]="formData.message" required></textarea>
-
-      <button mat-flat-button color="primary" type="submit" [disabled]="contactForm.invalid">Send Message</button>
+      @if (status() === 'error') {
+        <p class="form-status error" role="alert">
+          Something went wrong. Please try again, or email me directly at
+          <a [href]="'mailto:' + p.contact.email">{{ p.contact.email }}</a>.
+        </p>
+      }
     </form>
   </div>
 </section>

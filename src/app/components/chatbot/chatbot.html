@@ -1,0 +1,62 @@
+@if (state.open()) {
+  <section class="panel" role="dialog" aria-label="Chat with Rut's assistant" [attr.dir]="lang() === 'he' ? 'rtl' : 'ltr'">
+    <header>
+      <img src="/logo.png" alt="" width="40" height="40" />
+      <div class="who">
+        <strong>{{ lang() === 'he' ? 'העוזר של רות' : "Rut's Assistant" }}</strong>
+        <small><span class="online"></span>{{ lang() === 'he' ? 'עונה לפי קורות החיים' : 'Answers from her CV' }}</small>
+      </div>
+      <button class="icon-btn lang" type="button" (click)="switchLang()" [attr.aria-label]="lang() === 'he' ? 'Switch to English' : 'החלפה לעברית'">
+        {{ lang() === 'he' ? 'EN' : 'עב' }}
+      </button>
+      <button class="icon-btn" type="button" (click)="reset()" [attr.aria-label]="lang() === 'he' ? 'שיחה חדשה' : 'New chat'" title="New chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+      </button>
+      <button class="icon-btn" type="button" (click)="toggle()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </header>
+
+    <div class="messages" #scroller aria-live="polite">
+      @for (m of messages(); track $index) {
+        <div class="msg" [class.user]="m.role === 'user'" [attr.dir]="m.dir" [innerHTML]="m.html"></div>
+      }
+      @if (typing()) {
+        <div class="msg typing" aria-label="typing"><span></span><span></span><span></span></div>
+      }
+    </div>
+
+    @if (suggestions().length && !typing()) {
+      <div class="suggestions">
+        @for (s of suggestions(); track s) {
+          <button type="button" (click)="send(s)" [attr.dir]="dirOf(s)">{{ s }}</button>
+        }
+      </div>
+    }
+
+    <form class="composer" (ngSubmit)="send()">
+      <textarea
+        #inputEl
+        name="draft"
+        rows="1"
+        [(ngModel)]="draft"
+        (keydown)="onKeydown($event)"
+        [placeholder]="lang() === 'he' ? 'שאלו כל דבר על רות…' : 'Ask anything about Rut…'"
+        dir="auto"
+        maxlength="600"
+      ></textarea>
+      <button class="send" type="submit" [disabled]="!draft.trim() || typing()" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7z" /></svg>
+      </button>
+    </form>
+  </section>
+}
+
+<button class="launcher" type="button" (click)="toggle()" [class.open]="state.open()" [attr.aria-label]="state.open() ? 'Close chat' : 'Ask me about Rut'">
+  @if (state.open()) {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+  } @else {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 9h8M8 13h5" /></svg>
+    <span class="label">Ask me about Rut</span>
+  }
+</button>
