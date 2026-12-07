@@ -3,8 +3,8 @@
     <header>
       <img src="/logo.png" alt="" width="40" height="40" />
       <div class="who">
-        <strong>{{ lang() === 'he' ? 'העוזר של רות' : "Rut's Assistant" }}</strong>
-        <small><span class="online"></span>{{ lang() === 'he' ? 'עונה לפי קורות החיים' : 'Answers from her CV' }}</small>
+        <strong>{{ lang() === 'he' ? 'העוזרת של רות' : "Rut's Assistant" }}</strong>
+        <small><span class="online"></span>{{ lang() === 'he' ? 'זמינה לשאלות' : 'Here to answer your questions' }}</small>
       </div>
       <button class="icon-btn lang" type="button" (click)="switchLang()" [attr.aria-label]="lang() === 'he' ? 'Switch to English' : 'החלפה לעברית'">
         {{ lang() === 'he' ? 'EN' : 'עב' }}

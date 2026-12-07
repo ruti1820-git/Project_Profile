@@ -255,8 +255,8 @@ function techAnswer(norm: string, lang: Lang): string | null {
     const m = raw.charAt(0).toUpperCase() + raw.slice(1);
     parts.push(
       lang === 'he'
-        ? `ℹ️ ${m} לא מופיע בקורות החיים של רות. היא לומדת טכנולוגיות חדשות במהירות — כדאי לשאול אותה ישירות.`
-        : `ℹ️ ${m} isn’t listed in Rut’s CV. She picks up new technologies quickly — feel free to ask her directly.`,
+        ? `ℹ️ אין לי מידע על ניסיון של רות עם ${m}. היא לומדת טכנולוגיות חדשות במהירות — כדאי לשאול אותה ישירות.`
+        : `ℹ️ I don’t have information about Rut’s experience with ${m}. She picks up new technologies quickly — feel free to ask her directly.`,
     );
   }
   return parts.join('\n');
@@ -394,8 +394,8 @@ export function greeting(lang: Lang): BotReply {
   return {
     text:
       lang === 'he'
-        ? `שלום! 👋 אני העוזר הווירטואלי של ${P.nameHe}.\nאפשר לשאול אותי כל שאלה על הניסיון, הפרויקטים, הטכנולוגיות וההשכלה שלה — אני עונה רק לפי קורות החיים שלה.`
-        : `Hi! 👋 I'm ${P.firstName}'s virtual assistant.\nAsk me anything about her experience, projects, skills or education — I answer strictly from her CV.`,
+        ? `שלום! 👋 אני העוזרת הווירטואלית של ${P.nameHe}.\nאפשר לשאול אותי כל שאלה על הניסיון, הפרויקטים, הטכנולוגיות וההשכלה שלה.`
+        : `Hi! 👋 I'm ${P.firstName}'s virtual assistant.\nAsk me anything about her experience, projects, skills or education.`,
     suggestions: STARTERS[lang],
   };
 }
@@ -404,8 +404,8 @@ function fallback(lang: Lang): BotReply {
   return {
     text:
       lang === 'he'
-        ? `אני עונה רק על סמך קורות החיים של רות, ואין לי מידע על זה. 🙂\nאפשר לשאול אותה ישירות:\n${contactLine(lang)}\n\nאו לשאול אותי על הניסיון, הפרויקטים, הטכנולוגיות או ההשכלה שלה.`
-        : `I only answer from Rut’s CV, and I don’t have that information. 🙂\nYou’re welcome to ask her directly:\n${contactLine(lang)}\n\nOr ask me about her experience, projects, skills or education.`,
+        ? `אין לי מידע על זה. 🙂\nאפשר לשאול אותה ישירות:\n${contactLine(lang)}\n\nאו לשאול אותי על הניסיון, הפרויקטים, הטכנולוגיות או ההשכלה שלה.`
+        : `I don’t have that information. 🙂\nYou’re welcome to ask her directly:\n${contactLine(lang)}\n\nOr ask me about her experience, projects, skills or education.`,
     suggestions: STARTERS[lang].slice(0, 3),
   };
 }
@@ -447,8 +447,8 @@ export function answer(question: string): BotReply {
     return {
       text:
         lang === 'he'
-          ? `אני מכיר רק את הפרופיל המקצועי של רות, כפי שהוא מופיע בקורות החיים. לשאלות נוספות אפשר לפנות אליה ישירות:\n${contactLine(lang)}`
-          : `I only know Rut’s professional profile as it appears in her CV. For anything else, please reach out to her directly:\n${contactLine(lang)}`,
+          ? `אני יכולה לעזור בשאלות על הצד המקצועי של רות. לשאלות נוספות אפשר לפנות אליה ישירות:\n${contactLine(lang)}`
+          : `I can help with questions about Rut’s professional background. For anything else, please reach out to her directly:\n${contactLine(lang)}`,
       suggestions: FOLLOW['default'][lang],
     };
   }
