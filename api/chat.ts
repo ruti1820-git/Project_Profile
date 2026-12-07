@@ -88,7 +88,7 @@ function callAnthropic(apiKey: string, messages: Turn[], maxTokens: number, syst
       'x-api-key': apiKey.trim(),
       'anthropic-version': '2023-06-01',
     },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0.7, ...(system ? { system } : {}), messages }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, ...(system ? { system } : {}), messages }),
   });
 }
 
