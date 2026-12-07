@@ -55,8 +55,41 @@ const getKey = () =>
   (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env['ANTHROPIC_API_KEY'];
 
 /** Health check — open /api/chat in the browser to see whether AI mode is configured. */
-export async function GET(): Promise<Response> {
-  return json({ ok: true, aiConfigured: !!getKey(), model: MODEL });
+export async function GET(request: Request): Promise<Response> {
+  const key = getKey();
+  const info: Record<string, unknown> = { ok: true, aiConfigured: !!key, model: MODEL };
+
+  // /api/chat?test=1 — makes a tiny test call to the AI and shows the result (no secrets are shown)
+  if (key && new URL(request.url).searchParams.get('test') === '1') {
+    try {
+      const res = await callAnthropic(key, [{ role: 'user', content: 'Say OK' }], 5);
+      const text = await res.text();
+      let error: unknown = undefined;
+      try {
+        error = (JSON.parse(text) as { error?: unknown }).error;
+      } catch {
+        error = text.slice(0, 300);
+      }
+      info['testStatus'] = res.status;
+      info['testResult'] = res.ok ? 'AI works!' : error;
+    } catch (err) {
+      info['testStatus'] = 'network-error';
+      info['testResult'] = String(err);
+    }
+  }
+  return json(info);
+}
+
+function callAnthropic(apiKey: string, messages: Turn[], maxTokens: number, system?: string): Promise<Response> {
+  return fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': apiKey.trim(),
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0.7, ...(system ? { system } : {}), messages }),
+  });
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -84,15 +117,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({ model: MODEL, max_tokens: 450, temperature: 0.7, system: SYSTEM_PROMPT, messages }),
-    });
+    const res = await callAnthropic(apiKey, messages, 450, SYSTEM_PROMPT);
     if (!res.ok) {
       console.error('Anthropic API error', res.status, await res.text());
       return json({ error: 'AI unavailable' }, 502);
