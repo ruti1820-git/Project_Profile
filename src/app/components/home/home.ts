@@ -1,20 +1,61 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROFILE } from '../../data/profile';
+import { LangService } from '../../i18n/lang.service';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { ChatState } from '../chatbot/chat-state';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
   private readonly chat = inject(ChatState);
+  readonly i18n = inject(LangService);
 
   readonly p = PROFILE;
   readonly stack = ['Angular', 'React', '.NET Core', 'Node.js', 'SQL Server'];
   readonly techCount = new Set(PROFILE.skills.flatMap((s) => s.list)).size;
+
+  /** typing effect for the role line */
+  readonly typed = signal('');
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    effect(() => {
+      const roles = this.i18n.pick(PROFILE.roles, PROFILE.rolesHe);
+      clearTimeout(this.timer);
+      this.typed.set('');
+      this.type(roles, 0, 0, false);
+    });
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  private type(roles: string[], index: number, chars: number, deleting: boolean) {
+    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const word = roles[index % roles.length];
+    if (reduced) {
+      this.typed.set(roles[0]);
+      return;
+    }
+    const next = deleting ? chars - 1 : chars + 1;
+    this.typed.set(word.slice(0, next));
+
+    let delay = deleting ? 35 : 75;
+    let nextIndex = index;
+    let nextDeleting = deleting;
+    if (!deleting && next === word.length) {
+      delay = 2200;
+      nextDeleting = true;
+    } else if (deleting && next === 0) {
+      delay = 350;
+      nextDeleting = false;
+      nextIndex = index + 1;
+    }
+    this.timer = setTimeout(() => this.type(roles, nextIndex, next, nextDeleting), delay);
+  }
 
   openChat() {
     this.chat.open.set(true);

@@ -16,6 +16,7 @@ export interface Job {
   end: string;
   datesHe: string;
   project: string;
+  projectHe: string;
   details: string[];
   detailsHe: string[];
 }
@@ -76,6 +77,10 @@ export const PROFILE = {
       'https://docs.google.com/document/export?format=pdf&id=1QC9JZhWqPq5YdIGWsSq0uVam4Sg8BNHisGOIaMzrm_E',
   },
 
+  /** Rotating titles in the home page headline (typing effect) */
+  roles: ['Full Stack Developer', 'Angular & React Developer', '.NET Core & C# Developer', 'Software Practical Engineer'],
+  rolesHe: ['מפתחת Full Stack', 'מפתחת Angular ו-React', 'מפתחת ‎.NET Core ו-C#', 'הנדסאית תוכנה'],
+
   availability: 'Open to new opportunities and happy to talk about full-stack roles.',
   availabilityHe: 'פתוחה להזדמנויות חדשות ושמחה לשוחח על משרות פיתוח Full Stack.',
 
@@ -89,6 +94,7 @@ export const PROFILE = {
       end: 'Jun 2026',
       datesHe: '02.2026 – 06.2026',
       project: 'Core Organizational System',
+      projectHe: 'מערכת הליבה הארגונית',
       details: [
         'Full-stack, end-to-end development of new screens and features in the organization’s core system (Angular + .NET Core).',
         'Backend engineering in C#: built Web APIs and implemented complex business logic.',

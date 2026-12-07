@@ -1,20 +1,22 @@
 <section class="hero page">
   <div class="hero-content">
-    <div class="badge"><span class="dot"></span> {{ p.availability }}</div>
-    <p class="hello">👋 Hi there, I'm</p>
-    <h1><span class="gradient-text">{{ p.name }}</span></h1>
-    <h2 class="role">{{ p.title }}</h2>
-    <p class="description">{{ p.summary }}</p>
+    <div class="badge"><span class="dot"></span> {{ i18n.pick(p.availability, p.availabilityHe) }}</div>
+    <p class="hello">{{ i18n.t('hello') }}</p>
+    <h1><span class="gradient-text">{{ i18n.pick(p.name, p.nameHe) }}</span></h1>
+    <h2 class="role" [attr.aria-label]="i18n.pick(p.title, p.titleHe)">
+      <span aria-hidden="true">{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+    </h2>
+    <p class="description">{{ i18n.pick(p.summary, p.summaryHe) }}</p>
 
     <div class="actions">
-      <a class="btn btn-primary" routerLink="/projects">View My Work →</a>
+      <a class="btn btn-primary" routerLink="/projects">{{ i18n.t('viewWork') }} <span class="arrow">→</span></a>
       <a class="btn btn-outline" [href]="p.contact.cvUrl" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        Download CV
+        {{ i18n.t('downloadCv') }}
       </a>
-      <a class="btn btn-ghost" routerLink="/contact">Get In Touch</a>
+      <a class="btn btn-ghost" routerLink="/contact">{{ i18n.t('getInTouch') }}</a>
     </div>
 
     <div class="social-icons">
@@ -36,7 +38,7 @@
     </div>
   </div>
 
-  <div class="code-window" aria-hidden="true">
+  <div class="code-window" aria-hidden="true" dir="ltr">
     <div class="code-bar"><span></span><span></span><span></span><em>developer.ts</em></div>
     <pre><code><span class="k">const</span> developer = {{ '{' }}
   name: <span class="s">"{{ p.name }}"</span>,
@@ -51,20 +53,20 @@
 </section>
 
 <section class="stats page">
-  <div class="stat card">
+  <div class="stat card" appReveal>
     <strong class="gradient-text">{{ p.projects.length }}+</strong>
-    <span>Full-stack projects</span>
+    <span>{{ i18n.t('statProjects') }}</span>
   </div>
-  <div class="stat card">
+  <div class="stat card" appReveal [revealDelay]="80">
     <strong class="gradient-text">{{ techCount }}+</strong>
-    <span>Technologies</span>
+    <span>{{ i18n.t('statTech') }}</span>
   </div>
-  <div class="stat card">
-    <strong class="gradient-text">Gov</strong>
-    <span>Ministry of Finance experience</span>
+  <div class="stat card" appReveal [revealDelay]="160">
+    <strong class="gradient-text">{{ i18n.pick('Gov', 'ממשל') }}</strong>
+    <span>{{ i18n.t('statGov') }}</span>
   </div>
-  <div class="stat card chat-cta" role="button" tabindex="0" (click)="openChat()" (keydown.enter)="openChat()">
+  <div class="stat card chat-cta" appReveal [revealDelay]="240" role="button" tabindex="0" (click)="openChat()" (keydown.enter)="openChat()">
     <strong>💬</strong>
-    <span>Have a question? <u>Ask my assistant</u></span>
+    <span>{{ i18n.t('statAsk') }} <u>{{ i18n.t('statAskLink') }}</u></span>
   </div>
 </section>

@@ -153,6 +153,10 @@ img {
   }
 }
 
+[dir='rtl'] .bullets li::before {
+  content: '◂';
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -221,6 +225,27 @@ img {
   }
 }
 
+/* Scroll reveal (see shared/reveal.directive.ts) */
+.reveal:not(.visible) {
+  opacity: 0;
+}
+
+.reveal.visible {
+  animation: reveal-in 0.6s ease backwards;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Hebrew typography */
+html[lang='he'] body {
+  font-family: 'Segoe UI', 'Rubik', 'Assistant', 'Arial Hebrew', Arial, sans-serif;
+}
+
 @keyframes page-in {
   from {
     opacity: 0;
@@ -233,6 +258,10 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal:not(.visible) {
+    opacity: 1;
+  }
+
   *,
   *::before,
   *::after {

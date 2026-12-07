@@ -56,6 +56,37 @@
   }
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 0.85rem var(--font);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+}
+
 .nav-links {
   display: flex;
   gap: 6px;

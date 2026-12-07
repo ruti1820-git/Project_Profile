@@ -1,24 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import emailjs from '@emailjs/browser';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { PROFILE } from '../../data/profile';
-
-// EmailJS settings (public keys — safe to keep in the browser)
-const EMAILJS = {
-  serviceId: 'service_75iw4ri',
-  templateId: 'template_zm2qx7u',
-  publicKey: '9uSgwOin1JSNiJMRR',
-};
+import { LangService } from '../../i18n/lang.service';
+import { EmailService } from '../../shared/email.service';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormsModule, FontAwesomeModule],
+  imports: [FormsModule, FontAwesomeModule, RevealDirective],
   templateUrl: './contact.html',
   styleUrls: ['./contact.scss'],
 })
 export class Contact {
+  private readonly email = inject(EmailService);
+  readonly i18n = inject(LangService);
   readonly p = PROFILE;
   readonly faGithub = faGithub;
   readonly faLinkedin = faLinkedin;
@@ -31,17 +28,7 @@ export class Contact {
     this.status.set('sending');
 
     try {
-      await emailjs.send(
-        EMAILJS.serviceId,
-        EMAILJS.templateId,
-        {
-          name: this.formData.name,
-          email: this.formData.email,
-          title: this.formData.subject,
-          message: this.formData.message,
-        },
-        { publicKey: EMAILJS.publicKey },
-      );
+      await this.email.send(this.formData);
       this.status.set('sent');
       form.resetForm();
     } catch (error) {

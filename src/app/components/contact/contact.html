@@ -1,22 +1,19 @@
 <section class="page">
-  <h1 class="page-title">Get In <span class="gradient-text">Touch</span></h1>
-  <p class="page-subtitle">Interested in working together? I'd love to hear from you.</p>
+  <h1 class="page-title">{{ i18n.t('contactTitle1') }} <span class="gradient-text">{{ i18n.t('contactTitle2') }}</span></h1>
+  <p class="page-subtitle">{{ i18n.t('contactSubtitle') }}</p>
 
   <div class="contact-grid">
-    <div class="info">
-      <h3>Let's Connect</h3>
-      <p>
-        I'm open to new opportunities and excited to collaborate on innovative projects. Whether you have a question or
-        just want to say hello — don't hesitate to reach out.
-      </p>
+    <div class="info" appReveal>
+      <h3>{{ i18n.t('letsConnect') }}</h3>
+      <p>{{ i18n.t('contactText') }}</p>
 
       <a class="contact-item" [href]="'mailto:' + p.contact.email">
         <span class="icon">📧</span>
-        <span><small>Email</small>{{ p.contact.email }}</span>
+        <span><small>{{ i18n.t('email') }}</small><bdi>{{ p.contact.email }}</bdi></span>
       </a>
       <a class="contact-item" [href]="'tel:' + p.contact.phoneIntl">
         <span class="icon">📱</span>
-        <span><small>Phone</small>{{ p.contact.phone }}</span>
+        <span><small>{{ i18n.t('phone') }}</small><bdi>{{ p.contact.phone }}</bdi></span>
       </a>
 
       <div class="socials">
@@ -29,40 +26,40 @@
       </div>
     </div>
 
-    <form #contactForm="ngForm" (ngSubmit)="sendEmail(contactForm)" class="card contact-form" novalidate>
+    <form #contactForm="ngForm" (ngSubmit)="sendEmail(contactForm)" class="card contact-form" novalidate appReveal [revealDelay]="120">
       <label>
-        <span>Full Name</span>
+        <span>{{ i18n.t('fullName') }}</span>
         <input type="text" name="name" [(ngModel)]="formData.name" required autocomplete="name" />
       </label>
 
       <label>
-        <span>Email Address</span>
-        <input type="email" name="email" [(ngModel)]="formData.email" required email #email="ngModel" autocomplete="email" />
+        <span>{{ i18n.t('emailAddress') }}</span>
+        <input type="email" name="email" [(ngModel)]="formData.email" required email #email="ngModel" autocomplete="email" dir="ltr" />
         @if (email.invalid && email.touched) {
-          <small class="error-msg">Please enter a valid email</small>
+          <small class="error-msg">{{ i18n.t('invalidEmail') }}</small>
         }
       </label>
 
       <label>
-        <span>Subject</span>
-        <input type="text" name="subject" [(ngModel)]="formData.subject" required />
+        <span>{{ i18n.t('subject') }}</span>
+        <input type="text" name="subject" [(ngModel)]="formData.subject" required dir="auto" />
       </label>
 
       <label>
-        <span>Message</span>
-        <textarea name="message" rows="5" [(ngModel)]="formData.message" required></textarea>
+        <span>{{ i18n.t('message') }}</span>
+        <textarea name="message" rows="5" [(ngModel)]="formData.message" required dir="auto"></textarea>
       </label>
 
       <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid || status() === 'sending'">
-        {{ status() === 'sending' ? 'Sending…' : 'Send Message' }}
+        {{ status() === 'sending' ? i18n.t('sending') : i18n.t('send') }}
       </button>
 
       @if (status() === 'sent') {
-        <p class="form-status success" role="status">✅ Thank you! Your message was sent — I'll get back to you soon.</p>
+        <p class="form-status success" role="status">{{ i18n.t('sentOk') }}</p>
       }
       @if (status() === 'error') {
         <p class="form-status error" role="alert">
-          Something went wrong. Please try again, or email me directly at
+          {{ i18n.t('sentError') }}
           <a [href]="'mailto:' + p.contact.email">{{ p.contact.email }}</a>.
         </p>
       }

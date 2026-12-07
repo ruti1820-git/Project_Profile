@@ -1,9 +1,11 @@
-import { Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, ElementRef, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import { PROFILE } from '../../data/profile';
+import { LangService } from '../../i18n/lang.service';
+import { EmailService } from '../../shared/email.service';
 import { ChatState } from './chat-state';
 import { ChatService, ChatTurn } from './chat.service';
-import { detectLang, greeting, Lang } from './cv-brain';
+import { detectLang, greeting } from './cv-brain';
 
 interface Message extends ChatTurn {
   html: string;
@@ -29,25 +31,38 @@ function format(text: string): string {
 })
 export class Chatbot {
   private readonly chat = inject(ChatService);
+  private readonly mailer = inject(EmailService);
   readonly state = inject(ChatState);
+  readonly i18n = inject(LangService);
 
   private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
   private readonly input = viewChild<ElementRef<HTMLTextAreaElement>>('inputEl');
 
   readonly p = PROFILE;
-  readonly lang = signal<Lang>('en');
   readonly messages = signal<Message[]>([]);
   readonly suggestions = signal<string[]>([]);
   readonly typing = signal(false);
   draft = '';
 
+  /** "Leave Rut a message" form */
+  readonly formOpen = signal(false);
+  readonly formStatus = signal<'idle' | 'sending' | 'error'>('idle');
+  lead = { name: '', contact: '', message: '' };
+
   constructor() {
-    this.reset();
+    // greet in the site language (and re-greet when the language changes, if the chat hasn't started)
+    effect(() => {
+      this.i18n.lang();
+      untracked(() => {
+        if (this.messages().length <= 1) this.reset();
+      });
+    });
 
     // scroll to the newest message
     effect(() => {
       this.messages();
       this.typing();
+      this.formOpen();
       queueMicrotask(() => {
         const el = this.scroller()?.nativeElement;
         if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
@@ -68,15 +83,11 @@ export class Chatbot {
     this.state.open.update((v) => !v);
   }
 
-  switchLang() {
-    this.lang.set(this.lang() === 'he' ? 'en' : 'he');
-    this.reset();
-  }
-
   reset() {
-    const g = greeting(this.lang());
+    const g = greeting(this.i18n.lang());
     this.messages.set([this.toMessage('assistant', g.text)]);
     this.suggestions.set(g.suggestions);
+    this.formOpen.set(false);
   }
 
   onKeydown(event: KeyboardEvent) {
@@ -93,6 +104,7 @@ export class Chatbot {
 
     this.draft = '';
     this.suggestions.set([]);
+    this.formOpen.set(false);
     const history: ChatTurn[] = this.messages().map(({ role, content }) => ({ role, content }));
     this.messages.update((m) => [...m, this.toMessage('user', question)]);
     this.typing.set(true);
@@ -103,6 +115,46 @@ export class Chatbot {
       this.suggestions.set(reply.suggestions);
     } finally {
       this.typing.set(false);
+    }
+  }
+
+  /* ---------------- Leave a message ---------------- */
+
+  openForm() {
+    this.formStatus.set('idle');
+    this.formOpen.set(true);
+  }
+
+  async sendLead(form: NgForm) {
+    if (form.invalid || this.formStatus() === 'sending') return;
+    this.formStatus.set('sending');
+
+    const transcript = this.messages()
+      .slice(1)
+      .slice(-12)
+      .map((m) => `${m.role === 'user' ? 'Visitor' : 'Assistant'}: ${m.content}`)
+      .join('\n\n');
+
+    const contact = this.lead.contact.trim();
+    const isEmail = /\S+@\S+\.\S+/.test(contact);
+
+    try {
+      await this.mailer.send({
+        name: this.lead.name.trim(),
+        email: isEmail ? contact : '',
+        subject: 'New lead from your website chatbot 💬',
+        message:
+          `Name: ${this.lead.name.trim()}\nContact: ${contact}\n\nMessage:\n${this.lead.message.trim() || '(no message)'}` +
+          (transcript ? `\n\n— Chat conversation —\n${transcript}` : ''),
+      });
+      this.formOpen.set(false);
+      this.formStatus.set('idle');
+      this.lead = { name: '', contact: '', message: '' };
+      form.resetForm();
+      this.messages.update((m) => [...m, this.toMessage('assistant', this.i18n.t('botFormSent'))]);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      this.formStatus.set('error');
     }
   }
 

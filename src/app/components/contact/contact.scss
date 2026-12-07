@@ -36,6 +36,10 @@
     transform: translateX(4px);
   }
 
+  :host-context([dir='rtl']) &:hover {
+    transform: translateX(-4px);
+  }
+
   .icon {
     display: grid;
     place-items: center;

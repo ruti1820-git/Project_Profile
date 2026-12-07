@@ -136,8 +136,8 @@ function languages(lang: Lang): string {
 
 function contact(lang: Lang): string {
   return lang === 'he'
-    ? `אפשר ליצור קשר עם רות ישירות:\n${contactLine(lang)}\nLinkedIn: ${P.contact.linkedin}\nGitHub: ${P.contact.github}\n\nאו דרך טופס יצירת הקשר בעמוד Contact.`
-    : `You can reach Rut directly:\n${contactLine(lang)}\nLinkedIn: ${P.contact.linkedin}\nGitHub: ${P.contact.github}\n\nOr use the form on the Contact page.`;
+    ? `אפשר ליצור קשר עם רות ישירות:\n${contactLine(lang)}\nLinkedIn: ${P.contact.linkedin}\nGitHub: ${P.contact.github}\n\nאפשר גם ללחוץ על "✉️ השאירו לרות הודעה" כאן בצ'אט, והיא תחזור אליכם.`
+    : `You can reach Rut directly:\n${contactLine(lang)}\nLinkedIn: ${P.contact.linkedin}\nGitHub: ${P.contact.github}\n\nYou can also tap "✉️ Leave Rut a message" right here in the chat and she'll get back to you.`;
 }
 
 function availability(lang: Lang): string {

@@ -1,18 +1,21 @@
 @if (state.open()) {
-  <section class="panel" role="dialog" aria-label="Chat with Rut's assistant" [attr.dir]="lang() === 'he' ? 'rtl' : 'ltr'">
+  <section class="panel" role="dialog" [attr.aria-label]="i18n.t('botName')" [attr.dir]="i18n.isHe ? 'rtl' : 'ltr'">
     <header>
       <img src="/logo.png" alt="" width="40" height="40" />
       <div class="who">
-        <strong>{{ lang() === 'he' ? 'העוזרת של רות' : "Rut's Assistant" }}</strong>
-        <small><span class="online"></span>{{ lang() === 'he' ? 'זמינה לשאלות' : 'Here to answer your questions' }}</small>
+        <strong>{{ i18n.t('botName') }}</strong>
+        <small><span class="online"></span>{{ i18n.t('botStatus') }}</small>
       </div>
-      <button class="icon-btn lang" type="button" (click)="switchLang()" [attr.aria-label]="lang() === 'he' ? 'Switch to English' : 'החלפה לעברית'">
-        {{ lang() === 'he' ? 'EN' : 'עב' }}
+      <button class="icon-btn lang" type="button" (click)="i18n.toggle()" [attr.aria-label]="i18n.t('switchLangAria')">
+        {{ i18n.isHe ? 'EN' : 'עב' }}
       </button>
-      <button class="icon-btn" type="button" (click)="reset()" [attr.aria-label]="lang() === 'he' ? 'שיחה חדשה' : 'New chat'" title="New chat">
+      <button class="icon-btn" type="button" (click)="openForm()" [attr.aria-label]="i18n.t('botLeaveMsg')" [title]="i18n.t('botLeaveMsg')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+      </button>
+      <button class="icon-btn" type="button" (click)="reset()" [attr.aria-label]="i18n.t('botNewChat')" [title]="i18n.t('botNewChat')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
       </button>
-      <button class="icon-btn" type="button" (click)="toggle()" aria-label="Close">
+      <button class="icon-btn" type="button" (click)="toggle()" [attr.aria-label]="i18n.t('botClose')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
     </header>
@@ -24,13 +27,32 @@
       @if (typing()) {
         <div class="msg typing" aria-label="typing"><span></span><span></span><span></span></div>
       }
+
+      @if (formOpen()) {
+        <form class="lead-form" #leadForm="ngForm" (ngSubmit)="sendLead(leadForm)" novalidate>
+          <p>{{ i18n.t('botFormIntro') }}</p>
+          <input name="name" [(ngModel)]="lead.name" required maxlength="80" [placeholder]="i18n.t('botFormName')" autocomplete="name" dir="auto" />
+          <input name="contact" [(ngModel)]="lead.contact" required maxlength="120" [placeholder]="i18n.t('botFormContact')" autocomplete="email" dir="auto" />
+          <textarea name="message" rows="3" [(ngModel)]="lead.message" maxlength="1000" [placeholder]="i18n.t('botFormMessage')" dir="auto"></textarea>
+          @if (formStatus() === 'error') {
+            <small class="err">{{ i18n.t('botFormError') }} <a [href]="'mailto:' + p.contact.email">{{ p.contact.email }}</a></small>
+          }
+          <div class="row">
+            <button type="button" class="ghost" (click)="formOpen.set(false)">{{ i18n.t('botFormCancel') }}</button>
+            <button type="submit" class="primary" [disabled]="leadForm.invalid || formStatus() === 'sending'">
+              {{ formStatus() === 'sending' ? i18n.t('sending') : i18n.t('botFormSend') }}
+            </button>
+          </div>
+        </form>
+      }
     </div>
 
-    @if (suggestions().length && !typing()) {
+    @if (!formOpen() && !typing()) {
       <div class="suggestions">
         @for (s of suggestions(); track s) {
           <button type="button" (click)="send(s)" [attr.dir]="dirOf(s)">{{ s }}</button>
         }
+        <button type="button" class="lead-chip" (click)="openForm()">✉️ {{ i18n.t('botLeaveMsg') }}</button>
       </div>
     }
 
@@ -41,7 +63,7 @@
         rows="1"
         [(ngModel)]="draft"
         (keydown)="onKeydown($event)"
-        [placeholder]="lang() === 'he' ? 'שאלו כל דבר על רות…' : 'Ask anything about Rut…'"
+        [placeholder]="i18n.t('botPlaceholder')"
         dir="auto"
         maxlength="600"
       ></textarea>
@@ -52,11 +74,11 @@
   </section>
 }
 
-<button class="launcher" type="button" (click)="toggle()" [class.open]="state.open()" [attr.aria-label]="state.open() ? 'Close chat' : 'Ask me about Rut'">
+<button class="launcher" type="button" (click)="toggle()" [class.open]="state.open()" [attr.aria-label]="state.open() ? i18n.t('botClose') : i18n.t('botLauncher')">
   @if (state.open()) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
   } @else {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 9h8M8 13h5" /></svg>
-    <span class="label">Ask me about Rut</span>
+    <span class="label">{{ i18n.t('botLauncher') }}</span>
   }
 </button>

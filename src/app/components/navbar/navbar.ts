@@ -1,5 +1,7 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LangService } from '../../i18n/lang.service';
+import { StringKey } from '../../i18n/strings';
 
 @Component({
   selector: 'app-navbar',
@@ -8,11 +10,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrls: ['./navbar.scss'],
 })
 export class NavbarComponent {
-  readonly links = [
-    { path: '/home', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/projects', label: 'Projects' },
-    { path: '/contact', label: 'Contact' },
+  readonly i18n = inject(LangService);
+
+  readonly links: { path: string; key: StringKey }[] = [
+    { path: '/home', key: 'navHome' },
+    { path: '/about', key: 'navAbout' },
+    { path: '/projects', key: 'navProjects' },
+    { path: '/contact', key: 'navContact' },
   ];
 
   readonly open = signal(false);
