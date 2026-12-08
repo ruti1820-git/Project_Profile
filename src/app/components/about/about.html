@@ -1,31 +1,33 @@
 <section class="page">
-  <h1 class="page-title">{{ i18n.t('aboutTitle1') }} <span class="gradient-text">{{ i18n.t('aboutTitle2') }}</span></h1>
-  <p class="page-subtitle">{{ i18n.t('aboutSubtitle') }}</p>
+  <span class="eyebrow">{{ i18n.t('eyebrowAbout') }}</span>
+  <h1 class="page-title">
+    <span class="gradient-text">{{ i18n.t('aboutTitle1') + ' ' }}</span> <span class="serif-accent">{{ i18n.t('aboutTitle2') }}</span>
+  </h1>
+  <p class="page-subtitle">{{ i18n.pick(p.summary, p.summaryHe) }}</p>
 
-  <div class="section-title"><span class="icon">💼</span> {{ i18n.t('experience') }}</div>
-  <div class="timeline">
-    @for (job of p.jobs; track job.company) {
-      <article class="card experience" appReveal>
-        <header>
-          <div>
-            <h3>{{ i18n.pick(job.company, job.companyHe) }}</h3>
-            <h4>{{ i18n.pick(job.role, job.roleHe) }} · <span>{{ i18n.pick(job.project, job.projectHe) }}</span></h4>
-          </div>
-          <span class="date" dir="ltr">{{ i18n.pick(job.start + ' — ' + job.end, job.datesHe) }}</span>
-        </header>
+  <h2 class="section-title"><span class="num">01</span> {{ i18n.t('experience') }}</h2>
+  @for (job of p.jobs; track job.company) {
+    <article class="card experience" appReveal appSpotlight>
+      <div class="meta">
+        <span class="date">{{ i18n.pick(job.start + ' — ' + job.end, job.datesHe) }}</span>
+        <span class="project-name">{{ i18n.pick(job.project, job.projectHe) }}</span>
+      </div>
+      <div class="body">
+        <h3>{{ i18n.pick(job.company, job.companyHe) }}</h3>
+        <h4>{{ i18n.pick(job.role, job.roleHe) }}</h4>
         <ul class="bullets">
           @for (d of i18n.pick(job.details, job.detailsHe); track d) {
             <li>{{ d }}</li>
           }
         </ul>
-      </article>
-    }
-  </div>
+      </div>
+    </article>
+  }
 
-  <div class="section-title"><span class="icon">💻</span> {{ i18n.t('skills') }}</div>
+  <h2 class="section-title"><span class="num">02</span> {{ i18n.t('skills') }}</h2>
   <div class="skills-grid">
     @for (group of p.skills; track group.title; let i = $index) {
-      <div class="card skill-card" appReveal [revealDelay]="(i % 3) * 80">
+      <div class="card skill-card" appReveal [revealDelay]="(i % 3) * 80" appSpotlight>
         <h3>{{ i18n.pick(group.title, group.titleHe) }}</h3>
         <div class="tags" dir="ltr">
           @for (item of group.list; track item) {
@@ -36,11 +38,11 @@
     }
   </div>
 
-  <div class="section-title"><span class="icon">🎓</span> {{ i18n.t('education') }}</div>
+  <h2 class="section-title"><span class="num">03</span> {{ i18n.t('education') }}</h2>
   <div class="edu-grid">
     @for (edu of p.education; track edu.period; let i = $index) {
-      <article class="card edu-card" appReveal [revealDelay]="i * 100">
-        <span class="date" dir="ltr">{{ edu.period }}</span>
+      <article class="card edu-card" appReveal [revealDelay]="i * 100" appSpotlight>
+        <span class="date">{{ edu.period }}</span>
         <h3>{{ i18n.pick(edu.degree, edu.degreeHe) }}</h3>
         <h4>{{ i18n.pick(edu.institution, edu.institutionHe) }}</h4>
         <ul class="bullets">
@@ -54,8 +56,8 @@
 
   <div class="two-col">
     <div>
-      <div class="section-title"><span class="icon">⭐</span> {{ i18n.t('strengths') }}</div>
-      <div class="card" appReveal>
+      <h2 class="section-title"><span class="num">04</span> {{ i18n.t('strengths') }}</h2>
+      <div class="card" appReveal appSpotlight>
         <ul class="bullets">
           @for (s of i18n.pick(p.strengths, p.strengthsHe); track s) {
             <li>{{ s }}</li>
@@ -64,8 +66,8 @@
       </div>
     </div>
     <div>
-      <div class="section-title"><span class="icon">🌐</span> {{ i18n.t('languages') }}</div>
-      <div class="card" appReveal [revealDelay]="100">
+      <h2 class="section-title"><span class="num">05</span> {{ i18n.t('languages') }}</h2>
+      <div class="card langs" appReveal [revealDelay]="100" appSpotlight>
         @for (l of p.languages; track l.name) {
           <div class="lang">
             <strong>{{ i18n.pick(l.name, l.nameHe) }}</strong>

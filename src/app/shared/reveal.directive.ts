@@ -23,7 +23,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             node.classList.add('visible');
             this.observer?.disconnect();
           }

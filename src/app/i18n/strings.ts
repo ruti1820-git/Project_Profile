@@ -91,6 +91,28 @@ export const STRINGS = {
     en: "Sorry, the message couldn't be sent. You can reach Rut directly at",
     he: 'מצטערת, ההודעה לא נשלחה. אפשר לפנות לרות ישירות ב-',
   },
+  // redesign — hero & bento
+  heroA: { en: 'Full-stack developer crafting', he: 'מפתחת Full Stack שבונה מוצרי Web' },
+  heroB: { en: 'clean, reliable', he: 'נקיים ואמינים' },
+  heroC: { en: ' web products.', he: '.' },
+  available: { en: 'Open to new opportunities', he: 'פתוחה להזדמנויות חדשות' },
+  bentoExperience: { en: 'Latest experience', he: 'ניסיון אחרון' },
+  bentoProjects: { en: 'Projects', he: 'פרויקטים' },
+  bentoProjectsText: { en: 'end-to-end full-stack projects', he: 'פרויקטים מלאים מקצה לקצה' },
+  bentoAsk: { en: 'AI assistant', he: 'עוזרת AI' },
+  bentoAskTitle: { en: 'Ask anything about my work', he: 'שאלו כל דבר על העבודה שלי' },
+  bentoAskPlaceholder: { en: 'Is she a fit for a frontend role?', he: 'היא מתאימה למשרת פרונטאנד?' },
+  bentoStack: { en: 'Tech stack', he: 'טכנולוגיות' },
+  bentoEducation: { en: 'Education', he: 'השכלה' },
+  bentoLanguages: { en: 'Languages', he: 'שפות' },
+  viewAll: { en: 'View all projects', he: 'לכל הפרויקטים' },
+  eyebrowAbout: { en: 'About', he: 'אודות' },
+  eyebrowWork: { en: 'Selected work', he: 'עבודות נבחרות' },
+  eyebrowContact: { en: 'Contact', he: 'צור קשר' },
+  contactBig1: { en: "Let's build something", he: 'בואו נבנה משהו' },
+  contactBig2: { en: 'together.', he: 'ביחד.' },
+  footerRole: { en: 'Full Stack Developer', he: 'מפתחת Full Stack' },
+  backToTop: { en: 'Back to top', he: 'חזרה למעלה' },
 } satisfies Record<string, { en: string; he: string }>;
 
 export type StringKey = keyof typeof STRINGS;

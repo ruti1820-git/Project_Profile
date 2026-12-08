@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { PROFILE, Project } from '../../data/profile';
 import { LangService } from '../../i18n/lang.service';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { SpotlightDirective } from '../../shared/spotlight.directive';
 
 @Component({
   selector: 'app-projects',
-  imports: [RevealDirective],
+  imports: [RevealDirective, SpotlightDirective],
   templateUrl: './projects.html',
   styleUrls: ['./projects.scss'],
 })

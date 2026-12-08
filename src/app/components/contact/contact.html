@@ -1,5 +1,8 @@
 <section class="page">
-  <h1 class="page-title">{{ i18n.t('contactTitle1') }} <span class="gradient-text">{{ i18n.t('contactTitle2') }}</span></h1>
+  <span class="eyebrow">{{ i18n.t('eyebrowContact') }}</span>
+  <h1 class="page-title big">
+    <span class="gradient-text">{{ i18n.t('contactBig1') + ' ' }}</span> <span class="serif-accent">{{ i18n.t('contactBig2') }}</span>
+  </h1>
   <p class="page-subtitle">{{ i18n.t('contactSubtitle') }}</p>
 
   <div class="contact-grid">
@@ -7,12 +10,12 @@
       <h3>{{ i18n.t('letsConnect') }}</h3>
       <p>{{ i18n.t('contactText') }}</p>
 
-      <a class="contact-item" [href]="'mailto:' + p.contact.email">
-        <span class="icon">📧</span>
+      <a class="contact-item" [href]="'mailto:' + p.contact.email" appSpotlight>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m22 7-10 6L2 7" /></svg></span>
         <span><small>{{ i18n.t('email') }}</small><bdi>{{ p.contact.email }}</bdi></span>
       </a>
-      <a class="contact-item" [href]="'tel:' + p.contact.phoneIntl">
-        <span class="icon">📱</span>
+      <a class="contact-item" [href]="'tel:' + p.contact.phoneIntl" appSpotlight>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg></span>
         <span><small>{{ i18n.t('phone') }}</small><bdi>{{ p.contact.phone }}</bdi></span>
       </a>
 
@@ -26,7 +29,7 @@
       </div>
     </div>
 
-    <form #contactForm="ngForm" (ngSubmit)="sendEmail(contactForm)" class="card contact-form" novalidate appReveal [revealDelay]="120">
+    <form #contactForm="ngForm" (ngSubmit)="sendEmail(contactForm)" class="card contact-form" novalidate appReveal [revealDelay]="120" appSpotlight>
       <label>
         <span>{{ i18n.t('fullName') }}</span>
         <input type="text" name="name" [(ngModel)]="formData.name" required autocomplete="name" />
